@@ -19,7 +19,6 @@
     <pluginManagement>
       <plugins>
         <plugin>
-          <!-- maven.compiler.release introduced in 3.6.0 -->
           <artifactId>maven-compiler-plugin</artifactId>
           <version>3.6.0</version>
         </plugin>
@@ -28,6 +27,27 @@
   </build>
 
   <dependencies>
+    <!-- Uses sun.misc.Unsafe - will trigger JDeps findings -->
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-common</artifactId>
+      <version>4.1.50.Final</version>
+    </dependency>
+    
+    <!-- Has API changes between versions -->
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+      <version>28.0-jre</version>
+    </dependency>
+    
+    <!-- Common JSON library with version updates -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.9.8</version>
+    </dependency>
+
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
