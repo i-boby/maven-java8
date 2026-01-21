@@ -1,30 +1,38 @@
 package com.mycompany.app;
 
-import javax.xml.bind.DatatypeConverter;
+import java.util.Base64;
 
 /**
- * Encoding utilities using JAXB's DatatypeConverter.
- * This class uses javax.xml.bind which was:
- * - Part of JDK in Java 8
- * - Deprecated in Java 9  
- * - REMOVED in Java 11
+ * Encoding utilities migrated from JAXB's DatatypeConverter.
+ * This class now uses java.util.Base64 and custom hex implementation
+ * to replace javax.xml.bind which was removed in Java 11.
  */
 public class LegacyEncoder {
     
     public static String encodeBase64(byte[] data) {
-        return DatatypeConverter.printBase64Binary(data);
+        return Base64.getEncoder().encodeToString(data);
     }
     
     public static byte[] decodeBase64(String encoded) {
-        return DatatypeConverter.parseBase64Binary(encoded);
+        return Base64.getDecoder().decode(encoded);
     }
     
     public static String encodeHex(byte[] data) {
-        return DatatypeConverter.printHexBinary(data);
+        StringBuilder sb = new StringBuilder();
+        for (byte b : data) {
+            sb.append(String.format("%02X", b));
+        }
+        return sb.toString();
     }
     
     public static byte[] decodeHex(String hex) {
-        return DatatypeConverter.parseHexBinary(hex);
+        int len = hex.length();
+        byte[] data = new byte[len / 2];
+        for (int i = 0; i < len; i += 2) {
+            data[i / 2] = (byte) ((Character.digit(hex.charAt(i), 16) << 4)
+                                 + Character.digit(hex.charAt(i+1), 16));
+        }
+        return data;
     }
     
     public static void main(String[] args) {
